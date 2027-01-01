@@ -1,15 +1,24 @@
-!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arshad Voice Room</title><style>body{margin:0;font-family:sans-serif;background:radial-gradient(circle,#6d28d9,#17003d);color:#fff;text-align:center;padding:15px}img{border-radius:50%} .host{width:130px;height:130px;border:5px solid gold}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.grid img,.empty{width:70px;height:70px}.grid img{border:3px solid #22ff88}.empty{border:2px dashed #a78bfa;border-radius:50%;margin:auto;font-size:32px;line-height:70px}.chat{text-align:left;background:#ffffff18;padding:12px;border-radius:16px;line-height:1.9}input{width:65%;padding:13px;border-radius:25px;border:0}button{padding:13px;border-radius:50%;border:0;background:#ec4899;color:#fff;font-size:18px}</style></head><body>
-<h2>🎤 Arshad Voice Room <span style="background:red;padding:2px 8px;border-radius:15px;font-size:12px">LIVE</span></h2><p>ID: 88273641 &nbsp; 👤 2.4K &nbsp; 🪙 12,580</p>
-<div style="font-size:40px">👑</div><img class="host" src="https://i.pravatar.cc/300?img=12"><h2>Arshad ⭐ VIP Host</h2><p>🎤 ▂▄▆</p>
-<div class="grid">
-<div><img src="https://i.pravatar.cc/150?img=47"><br>Mahnoor<br>Lv.21</div>
-<div><img src="https://i.pravatar.cc/150?img=13"><br>Bilal<br>Lv.12</div>
-<div><div class="empty">+</div>Seat<br>خالی</div>
-<div><img src="https://i.pravatar.cc/150?img=15"><br>Usman<br>Lv.8</div>
-<div><div class="empty">+</div>Seat<br>خالی</div>
-<div><img src="https://i.pravatar.cc/150?img=45"><br>Ayesha<br>Lv.15</div>
-<div><div class="empty">+</div>Seat<br>خالی</div>
-<div><div class="empty">+</div>Seat<br>خالی</div></div>
-<div class="chat" id="c"><b style="color:#f472b6">Mahnoor:</b> Assalam o Alaikum sab ko! 👋<br><b style="color:#38bdf8">Bilal:</b> Walaikum Assalam 😊<br><b style="color:#c084fc">Ayesha:</b> Arshad bhai ki awaaz bohat achi hai 🎤<br>🎁 <b>Hira</b> sent a Rose 🌹 to the Host</div><br>
-<input id="t" placeholder="Say something..."> <button onclick="c.innerHTML+='<br><b style=color:gold>Arshad:</b> '+t.value;t.value=''">➤</button> <button onclick="alert('🎁 Rose bhej diya 🌹')">🎁</button>
-</body></html>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arshad Voice Room</title>
+<script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
+<style>body{margin:0;background:#111}#root{width:100vw;height:100vh}</style></head>
+<body><div id="root"></div>
+<script>
+const APP_ID = 58518713
+const SECRET = "0e5f312ae9f136259a91b19ad8b09aa8_SECRET";
+const roomID = "arshad-room";
+const userID = "user" + Date.now();
+const userName = prompt("Apna naam likho") || "Guest";
+const token = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SECRET, roomID, userID, userName);
+const zp = ZegoUIKitPrebuilt.create(token);
+zp.joinRoom({
+ container: document.querySelector("#root"),
+ scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
+ turnOnCameraWhenJoining: false,
+ turnOnMicrophoneWhenJoining: true,
+ showMyCameraToggleButton: false,
+ showAudioVideoSettingsButton: false,
+ maxUsers: 30
+});
+</script></body></html>
