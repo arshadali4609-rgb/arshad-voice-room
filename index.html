@@ -62,3 +62,8 @@ function createRoom(){
  addChat('👑 '+myName+' روم میں آ گیا');
 }
 function
+sendMsg(){let m=document.getElementById('msg');if(m.value.trim()){addChat(myName+': '+m.value);m.value='';}}
+function gift(){addChat('🌹 '+myName+' نے گلاب بھیجا');}
+function dice(){addChat('🎲 '+myName+' کا پاسہ: '+(1+Math.floor(Math.random()*6)));}
+function mic(b){b.textContent=b.textContent=='🎤'?'🔇':'🎤';}
+</script></body></html>
